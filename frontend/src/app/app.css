@@ -1,0 +1,435 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    color: #26352f;
+    font-family: Arial, sans-serif;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f5f7f6;
+  }
+  
+  .sidebar {
+    width: 255px;
+    background: #173b35;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  
+  .logo > span {
+    background: #d6f0df;
+    color: #173b35;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  
+  .logo strong,
+  .logo small,
+  .profile strong,
+  .profile small,
+  .sidebar-footer strong,
+  .sidebar-footer small {
+    display: block;
+  }
+  
+  .logo small,
+  .sidebar-footer small {
+    font-size: 9px;
+    margin-top: 5px;
+    color: #b6ccc2;
+  }
+  
+  .menu-label,
+  .top-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: #9bb8aa;
+  }
+  
+  .menu-item {
+    border: 0;
+    background: transparent;
+    color: #dce9e2;
+    padding: 14px 12px;
+    text-align: left;
+    border-radius: 8px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .menu-item span {
+    display: inline-block;
+    width: 28px;
+    font-size: 19px;
+  }
+  
+  .menu-item:hover,
+  .menu-item.active {
+    background: #2c584b;
+    color: white;
+  }
+  
+  .sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #426358;
+    padding-top: 20px;
+  }
+  
+  .content {
+    flex: 1;
+    padding: 30px 42px;
+    min-width: 0;
+  }
+  
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  
+  .topbar h2 {
+    margin: 7px 0 0;
+    font-size: 24px;
+  }
+  
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .profile strong {
+    font-size: 13px;
+  }
+  
+  .profile small {
+    font-size: 11px;
+    color: #819087;
+    margin-top: 4px;
+  }
+  
+  .avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #dcefe4;
+    color: #245443;
+    border-radius: 50%;
+    font-weight: bold;
+  }
+  
+  .welcome {
+    background: linear-gradient(120deg, #173b35, #316d57);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .welcome > div:first-child {
+    max-width: 570px;
+  }
+  
+  .welcome span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #c1e3d1;
+  }
+  
+  .welcome h1 {
+    font-size: 30px;
+    margin: 12px 0;
+  }
+  
+  .welcome p {
+    color: #d5e8dd;
+    line-height: 1.6;
+  }
+  
+  .welcome-icon {
+    font-size: 75px;
+    padding: 15px;
+  }
+  
+  .primary-btn {
+    background: #287b58;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 19px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .welcome .primary-btn {
+    background: #d8f0df;
+    color: #173b35;
+    margin-top: 12px;
+  }
+  
+  .primary-btn:hover {
+    filter: brightness(1.08);
+  }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+  }
+  
+  .stat-card,
+  .form-card,
+  .plan-card,
+  .bncc-card {
+    background: white;
+    border: 1px solid #e7ece8;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  
+  .stat-card span,
+  .stat-card small {
+    display: block;
+    color: #7d8b82;
+    font-size: 12px;
+  }
+  
+  .stat-card strong {
+    display: block;
+    font-size: 29px;
+    color: #245a43;
+    margin: 12px 0;
+  }
+  
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  
+  .section-heading h3,
+  .form-card h3 {
+    margin: 0 0 7px;
+  }
+  
+  .section-heading p,
+  .form-card > p {
+    margin: 0;
+    color: #839087;
+    font-size: 13px;
+  }
+  
+  .text-btn {
+    border: none;
+    background: transparent;
+    color: #287b58;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .plan-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  .plan-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .plan-symbol {
+    background: #eaf4ed;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 23px;
+  }
+  
+  .plan-info {
+    flex: 1;
+  }
+  
+  .plan-info strong,
+  .plan-info span,
+  .plan-info small {
+    display: block;
+  }
+  
+  .plan-info span,
+  .plan-info small {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #7c8b80;
+  }
+  
+  .plan-info p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #52645a;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    background: white;
+  }
+  
+  .form-card {
+    max-width: 750px;
+  }
+  
+  .form-card form {
+    display: grid;
+    gap: 10px;
+    margin-top: 25px;
+  }
+  
+  .form-card label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+  }
+  
+  .form-card input,
+  .form-card select,
+  .form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5de;
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+  }
+  
+  .form-card textarea {
+    resize: vertical;
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .secondary-btn {
+    border: 1px solid #dce5de;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .bncc-card strong {
+    color: #287b58;
+  }
+  
+  .bncc-card p {
+    color: #65746b;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .delete-btn {
+    background: #fff0ef;
+    color: #b13e35;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  
+  .empty,
+  .notice {
+    color: #7c8b80;
+    font-size: 13px;
+    padding: 15px 0;
+  }
+  
+  @media (max-width: 800px) {
+    .layout {
+      flex-direction: column;
+    }
+  
+    .sidebar {
+      width: 100%;
+      padding: 15px;
+    }
+  
+    .logo {
+      margin-bottom: 15px;
+    }
+  
+    .sidebar-footer {
+      display: none;
+    }
+  
+    .content {
+      padding: 20px;
+    }
+  
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  
+    .welcome-icon {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .topbar {
+      align-items: flex-start;
+    }
+  
+    .profile {
+      display: none;
+    }
+  
+    .welcome {
+      padding: 22px;
+    }
+  
+    .welcome h1 {
+      font-size: 24px;
+    }
+  
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .plan-card {
+      align-items: flex-start;
+    }
+  }

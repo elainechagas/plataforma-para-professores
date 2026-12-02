@@ -1,0 +1,223 @@
+<div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>EF</span>
+        <div>
+          <strong>EDUCA FÍSICA</strong>
+          <small>PLANEJAMENTO PEDAGÓGICO</small>
+        </div>
+      </div>
+  
+      <p class="menu-label">MENU PRINCIPAL</p>
+  
+      <button class="menu-item" [class.active]="pagina === 'inicio'"
+        (click)="abrirPagina('inicio')">
+        <span>⌂</span> Painel inicial
+      </button>
+  
+      <button class="menu-item" [class.active]="pagina === 'biblioteca'"
+        (click)="abrirPagina('biblioteca')">
+        <span>▤</span> Biblioteca de aulas
+      </button>
+  
+      <button class="menu-item" [class.active]="pagina === 'cadastro'"
+        (click)="abrirPagina('cadastro')">
+        <span>＋</span> Criar plano de aula
+      </button>
+  
+      <button class="menu-item" [class.active]="pagina === 'bncc'"
+        (click)="abrirPagina('bncc')">
+        <span>▧</span> Consulta BNCC
+      </button>
+  
+      <div class="sidebar-footer">
+        <strong>EDUCA FÍSICA</strong>
+        <small>Versão inicial 1.0</small>
+      </div>
+    </aside>
+  
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <span class="top-label">PLATAFORMA DO PROFESSOR</span>
+          <h2>
+            @if (pagina === 'inicio') { Painel inicial }
+            @else if (pagina === 'biblioteca') { Biblioteca de aulas }
+            @else if (pagina === 'cadastro') { Novo plano de aula }
+            @else { Consulta BNCC }
+          </h2>
+        </div>
+        <div class="profile">
+          <span class="avatar">P</span>
+          <div>
+            <strong>Professor(a)</strong>
+            <small>Área pedagógica</small>
+          </div>
+        </div>
+      </header>
+  
+      @if (pagina === 'inicio') {
+        <section class="welcome">
+          <div>
+            <span>SEJA BEM-VINDO(A)!</span>
+            <h1>Seu planejamento começa aqui.</h1>
+            <p>Organize suas aulas, encontre atividades e acompanhe suas habilidades da BNCC.</p>
+            <button class="primary-btn" (click)="abrirPagina('cadastro')">
+              + Criar plano de aula
+            </button>
+          </div>
+          <div class="welcome-icon">🏃</div>
+        </section>
+  
+        <section class="stats">
+          <article class="stat-card">
+            <span>Planos cadastrados</span>
+            <strong>{{ planos.length }}</strong>
+            <small>Na sua biblioteca</small>
+          </article>
+          <article class="stat-card">
+            <span>Habilidades BNCC</span>
+            <strong>{{ habilidades.length }}</strong>
+            <small>Disponíveis para consulta</small>
+          </article>
+          <article class="stat-card">
+            <span>Áreas pedagógicas</span>
+            <strong>6</strong>
+            <small>Unidades temáticas</small>
+          </article>
+        </section>
+  
+        <section class="section-heading">
+          <div>
+            <h3>Planos recentes</h3>
+            <p>Consulte os últimos planos da biblioteca.</p>
+          </div>
+          <button class="text-btn" (click)="abrirPagina('biblioteca')">
+            Ver biblioteca →
+          </button>
+        </section>
+  
+        <section class="plan-list">
+          @for (plano of planos.slice(0, 3); track plano.id) {
+            <article class="plan-card">
+              <div class="plan-symbol">📚</div>
+              <div class="plan-info">
+                <strong>{{ plano.titulo }}</strong>
+                <span>{{ plano.tema }} · {{ plano.ano }}</span>
+                <small>BNCC: {{ plano.habilidade }}</small>
+              </div>
+            </article>
+          }
+        </section>
+      }
+  
+      @if (pagina === 'biblioteca') {
+        <section class="section-heading">
+          <div>
+            <h3>Biblioteca de planos de aula</h3>
+            <p>Pesquise e organize seus planejamentos pedagógicos.</p>
+          </div>
+          <button class="primary-btn" (click)="abrirPagina('cadastro')">
+            + Novo plano
+          </button>
+        </section>
+  
+        <input class="search-input" type="search"
+          placeholder="Pesquisar por título, temática ou código BNCC..."
+          [(ngModel)]="busca">
+  
+        <section class="plan-list">
+          @for (plano of planosFiltrados; track plano.id) {
+            <article class="plan-card">
+              <div class="plan-symbol">📖</div>
+              <div class="plan-info">
+                <strong>{{ plano.titulo }}</strong>
+                <span>{{ plano.tema }} · {{ plano.ano }}</span>
+                <small>BNCC: {{ plano.habilidade }}</small>
+                <p>{{ plano.objetivo }}</p>
+              </div>
+              <button class="delete-btn" (click)="excluirPlano(plano.id)">
+                Excluir
+              </button>
+            </article>
+          } @empty {
+            <p class="empty">Nenhum plano encontrado.</p>
+          }
+        </section>
+      }
+  
+      @if (pagina === 'cadastro') {
+        <section class="form-card">
+          <h3>Cadastrar plano de aula</h3>
+          <p>Preencha os dados para adicionar um novo planejamento à biblioteca.</p>
+  
+          <form (ngSubmit)="salvarPlano()">
+            <label>Nome do plano</label>
+            <input name="titulo" [(ngModel)]="novoPlano.titulo"
+              placeholder="Ex.: Circuito de habilidades motoras" required>
+  
+            <label>Ano escolar</label>
+            <select name="ano" [(ngModel)]="novoPlano.ano" required>
+              <option value="">Selecione</option>
+              <option>1º e 2º ano</option>
+              <option>3º ao 5º ano</option>
+              <option>1º ao 5º ano</option>
+            </select>
+  
+            <label>Unidade temática</label>
+            <select name="tema" [(ngModel)]="novoPlano.tema" required>
+              <option value="">Selecione</option>
+              <option>Brincadeiras e jogos</option>
+              <option>Esportes</option>
+              <option>Ginástica</option>
+              <option>Danças</option>
+              <option>Lutas</option>
+              <option>Práticas corporais de aventura</option>
+            </select>
+  
+            <label>Habilidade BNCC</label>
+            <select name="habilidade" [(ngModel)]="novoPlano.habilidade" required>
+              <option value="">Selecione o código</option>
+              @for (habilidade of habilidades; track habilidade.codigo) {
+                <option [value]="habilidade.codigo">
+                  {{ habilidade.codigo }}
+                </option>
+              }
+            </select>
+  
+            <label>Objetivo de aprendizagem</label>
+            <textarea name="objetivo" [(ngModel)]="novoPlano.objetivo"
+              rows="4" placeholder="Descreva o objetivo pedagógico..." required></textarea>
+  
+            <div class="form-actions">
+              <button type="button" class="secondary-btn"
+                (click)="abrirPagina('biblioteca')">Cancelar</button>
+              <button type="submit" class="primary-btn">Salvar plano</button>
+            </div>
+          </form>
+        </section>
+      }
+  
+      @if (pagina === 'bncc') {
+        <section class="section-heading">
+          <div>
+            <h3>Habilidades da BNCC</h3>
+            <p>Consulte os códigos cadastrados na versão inicial.</p>
+          </div>
+        </section>
+  
+        <section class="plan-list">
+          @for (habilidade of habilidades; track habilidade.codigo) {
+            <article class="bncc-card">
+              <strong>{{ habilidade.codigo }}</strong>
+              <p>{{ habilidade.descricao }}</p>
+            </article>
+          }
+        </section>
+        <p class="notice">
+          Base demonstrativa: os códigos e descrições deverão ser conferidos
+          com o documento oficial da BNCC antes da utilização pedagógica.
+        </p>
+      }
+    </main>
+  </div>
