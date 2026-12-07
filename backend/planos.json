@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "titulo": "Rei da Esquiva",
+    "tema": "Baleada Recreativa",
+    "ano": "3º ao 5º ano",
+    "habilidade": "EF35EF01",
+    "objetivo": "Desenvolver agilidade, equilíbrio e velocidade de reação."
+  },
+  {
+    "id": 2,
+    "titulo": "Circuito de Aventuras",
+    "tema": "Ginástica",
+    "ano": "1º ao 5º ano",
+    "habilidade": "EF12EF07",
+    "objetivo": "\tDesenvolver coordenação motora, equilíbrio e consciência corporal."
+  }
+]
