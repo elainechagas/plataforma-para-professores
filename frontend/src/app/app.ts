@@ -2,6 +2,17 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PlanoService, Plano } from './plano.service';
 
+interface SugestaoAula {
+  titulo: string;
+  proposta: string;
+  objetivo: string;
+  materiais: string[];
+  etapas: { titulo: string; descricao: string }[];
+  inclusao: string;
+  avaliacao: string;
+  video: string;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -19,6 +30,21 @@ export class App {
 
   novoPlano: Plano = this.planoVazio();
   planos: Plano[] = [];
+
+  // DADOS DO ASSISTENTE DE PLANEJAMENTO
+
+  dadosAssistente = {
+    etapa: 'Ensino Fundamental',
+    ano: '1º ano',
+    tema: 'Brincadeiras e jogos',
+    conteudo: '',
+    duracao: '50 minutos',
+    espaco: 'Quadra',
+    materiais: ''
+  };
+
+  sugestoes: SugestaoAula[] = [];
+  sugestoesGeradas = false;
 
   habilidades = [
     { codigo: 'EF12EF01', descricao: 'Experimentar, fruir e recriar diferentes brincadeiras e jogos.' },
@@ -179,4 +205,146 @@ export class App {
       });
     }
   }
+
+  // GERADOR DE SUGESTÕES DE AULAS
+
+  alterarEtapaAssistente(etapa: string): void {
+    this.dadosAssistente.etapa = etapa;
+    this.dadosAssistente.ano = '';
+    this.sugestoes = [];
+    this.sugestoesGeradas = false;
+  }
+
+  gerarSugestoes(): void {
+    const dados = this.dadosAssistente;
+
+    if (!dados.etapa || !dados.ano || !dados.tema ||
+        !dados.conteudo.trim() || !dados.duracao) {
+      alert('Preencha a etapa, turma, conteúdo e duração da aula.');
+      return;
+    }
+
+    const tema = dados.conteudo.trim();
+    const materiaisInformados = dados.materiais
+      .split(',')
+      .map(item => item.trim())
+      .filter(item => item.length > 0);
+
+    const materiaisBase = materiaisInformados.length
+      ? materiaisInformados
+      : ['Cones ou garrafas PET', 'Bolas ou bolas improvisadas', 'Fitas ou giz'];
+
+    const infantil = dados.etapa === 'Educação Infantil';
+    const medio = dados.etapa === 'Ensino Médio';
+
+    const propostas = infantil
+      ? [
+          {
+            titulo: 'Descobertas em movimento',
+            proposta: 'Exploração corporal por meio de brincadeiras.',
+            atividade: 'Explorar movimentos, objetos e possibilidades corporais.'
+          },
+          {
+            titulo: 'Circuito da imaginação',
+            proposta: 'Percurso lúdico com diferentes desafios motores.',
+            atividade: 'Experimentar deslocamentos, equilíbrios e gestos variados.'
+          },
+          {
+            titulo: 'Brincar e criar',
+            proposta: 'Construção coletiva de brincadeiras.',
+            atividade: 'Criar movimentos e brincadeiras com os colegas.'
+          }
+        ]
+      : medio
+        ? [
+            {
+              titulo: 'Prática e estratégia',
+              proposta: 'Vivência corporal com tomada de decisões.',
+              atividade: 'Experimentar estratégias individuais e coletivas.'
+            },
+            {
+              titulo: 'Desafio cooperativo',
+              proposta: 'Resolução de desafios por equipes.',
+              atividade: 'Organizar estratégias para alcançar objetivos comuns.'
+            },
+            {
+              titulo: 'Protagonismo em movimento',
+              proposta: 'Criação e experimentação de práticas corporais.',
+              atividade: 'Planejar e conduzir uma prática corporal em grupo.'
+            }
+          ]
+        : [
+            {
+              titulo: 'Aprender brincando',
+              proposta: 'Vivência lúdica com desafios motores.',
+              atividade: 'Experimentar diferentes movimentos e participar de jogos.'
+            },
+            {
+              titulo: 'Circuito de desafios',
+              proposta: 'Estações de atividades com habilidades variadas.',
+              atividade: 'Realizar desafios motores respeitando o próprio ritmo.'
+            },
+            {
+              titulo: 'Todos participam',
+              proposta: 'Jogos cooperativos e atividades em equipe.',
+              atividade: 'Criar estratégias coletivas e valorizar a participação.'
+            }
+          ];
+
+    this.sugestoes = propostas.map((proposta, indice) => ({
+      titulo: proposta.titulo,
+      proposta: proposta.proposta,
+      objetivo: `${proposta.atividade} Conteúdo trabalhado: ${tema}.`,
+      materiais: [...materiaisBase, 'Materiais alternativos de baixo custo'],
+      etapas: [
+        {
+          titulo: '1. Acolhida e apresentação',
+          descricao: `Apresente o tema "${tema}", explique a proposta e combine as regras de segurança e participação.`
+        },
+        {
+          titulo: '2. Aquecimento',
+          descricao: infantil
+            ? 'Convide as crianças para caminhar, correr levemente, imitar animais e explorar movimentos de forma lúdica.'
+            : 'Proponha movimentos leves e dinâmicos relacionados ao conteúdo da aula, preparando o corpo para a atividade.'
+        },
+        {
+          titulo: '3. Atividade principal',
+          descricao: `${proposta.atividade} Organize a turma para realizar a proposta: ${proposta.proposta.toLowerCase()} Utilize os materiais disponíveis e ofereça demonstrações práticas.`
+        },
+        {
+          titulo: '4. Desafio e participação',
+          descricao: indice === 0
+            ? 'Aumente ou diminua gradualmente a dificuldade, respeitando as possibilidades dos participantes.'
+            : indice === 1
+              ? 'Organize pequenos grupos ou estações e permita que todos experimentem as atividades.'
+              : 'Estimule a cooperação, a criatividade e a construção coletiva de soluções.'
+        },
+        {
+          titulo: '5. Encerramento',
+          descricao: 'Reúna a turma, converse sobre as experiências e peça que os alunos compartilhem o que aprenderam.'
+        }
+      ],
+      inclusao: 'Adapte distâncias, regras, materiais e intensidade. Ofereça diferentes formas de participação, respeitando as necessidades e possibilidades de cada estudante. Evite excluir alguém da atividade.',
+      avaliacao: 'Observe a participação, o envolvimento, a experimentação dos movimentos, a cooperação e o respeito às regras. Registre avanços e dificuldades para orientar as próximas aulas.',
+      video: `Pesquise por vídeos educativos sobre "${tema}" para demonstrar movimentos, regras e possibilidades de adaptação. Confira o conteúdo antes de apresentar à turma.`
+    }));
+
+    this.sugestoesGeradas = true;
+  }
+
+  limparAssistente(): void {
+    this.dadosAssistente = {
+      etapa: 'Ensino Fundamental',
+      ano: '1º ano',
+      tema: 'Brincadeiras e jogos',
+      conteudo: '',
+      duracao: '50 minutos',
+      espaco: 'Quadra',
+      materiais: ''
+    };
+
+    this.sugestoes = [];
+    this.sugestoesGeradas = false;
+  }
+
 }

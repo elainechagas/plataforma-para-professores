@@ -26,10 +26,10 @@
       <span>✏️</span> Criar plano de aula
     </button>
 
-    <button class="menu-item" [class.active]="pagina === 'bncc'"
-      (click)="abrirPagina('bncc')">
-      <span>🎯</span> Consulta BNCC
-    </button>
+  <button class="menu-item" [class.active]="pagina === 'assistente'"
+  (click)="abrirPagina('assistente')">
+  <span>✨</span> Gerar sugestões de aulas
+</button>
 
     <div class="sidebar-footer">
       <strong>ASSISTENTE INTELIGENTE</strong>
@@ -49,9 +49,11 @@
             Biblioteca de aulas
           } @else if (pagina === 'cadastro') {
             Criar plano de aula
-          } @else {
-            Consulta BNCC
-          }
+          } @else if (pagina === 'assistente') {
+  Gerar sugestões de aulas
+} @else {
+  Consulta BNCC
+}
         </h2>
       </div>
 
@@ -379,4 +381,148 @@
     }
 
   </main>
+  @if (pagina === 'assistente') {
+  <section class="welcome welcome-assistente">
+    <div>
+      <span class="welcome-tag">✨ PLANEJAMENTO PEDAGÓGICO</span>
+      <h1>Vamos construir uma aula incrível?</h1>
+      <p>
+        Informe os dados da sua turma e receba três propostas
+        de aulas com atividades práticas e orientações pedagógicas.
+      </p>
+    </div>
+    <div class="welcome-icon">🏃‍♀️📚</div>
+  </section>
+
+  <section class="form-card assistente-form">
+    <h3>📝 Informações da aula</h3>
+    <p>Conte um pouco sobre a aula que deseja planejar.</p>
+
+    <form (ngSubmit)="gerarSugestoes()">
+
+      <label>Etapa de ensino</label>
+      <select name="etapaAssistente"
+        [(ngModel)]="dadosAssistente.etapa"
+        (ngModelChange)="alterarEtapaAssistente($event)"
+        required>
+        <option value="Educação Infantil">Educação Infantil</option>
+        <option value="Ensino Fundamental">Ensino Fundamental</option>
+        <option value="Ensino Médio">Ensino Médio</option>
+      </select>
+
+      <label>Turma / faixa etária</label>
+      <input name="anoAssistente"
+        [(ngModel)]="dadosAssistente.ano"
+        placeholder="Ex.: 3º ano ou crianças de 4 e 5 anos"
+        required>
+
+      <label>Unidade temática</label>
+      <select name="temaAssistente"
+        [(ngModel)]="dadosAssistente.tema">
+        <option>Brincadeiras e jogos</option>
+        <option>Esportes</option>
+        <option>Ginástica</option>
+        <option>Danças</option>
+        <option>Lutas</option>
+        <option>Práticas corporais de aventura</option>
+        <option>Corpo, gestos e movimentos</option>
+      </select>
+
+      <label>Qual conteúdo deseja trabalhar?</label>
+      <textarea name="conteudoAssistente"
+        [(ngModel)]="dadosAssistente.conteudo"
+        rows="3"
+        placeholder="Ex.: jogos populares, equilíbrio, coordenação motora, futsal..."
+        required></textarea>
+
+      <label>Duração da aula</label>
+      <select name="duracaoAssistente"
+        [(ngModel)]="dadosAssistente.duracao">
+        <option>30 minutos</option>
+        <option>40 minutos</option>
+        <option>50 minutos</option>
+        <option>60 minutos</option>
+        <option>90 minutos</option>
+        <option>100 minutos</option>
+      </select>
+
+      <label>Espaço disponível</label>
+      <select name="espacoAssistente"
+        [(ngModel)]="dadosAssistente.espaco">
+        <option>Quadra</option>
+        <option>Pátio</option>
+        <option>Sala de aula</option>
+        <option>Campo</option>
+        <option>Espaço aberto</option>
+        <option>Espaço reduzido</option>
+      </select>
+
+      <label>Materiais disponíveis (opcional)</label>
+      <input name="materiaisAssistente"
+        [(ngModel)]="dadosAssistente.materiais"
+        placeholder="Ex.: bolas, cones, cordas, garrafas PET">
+
+      <div class="form-actions">
+        <button type="button" class="secondary-btn"
+          (click)="limparAssistente()">
+          Limpar
+        </button>
+
+        <button type="submit" class="primary-btn">
+          ✨ Gerar 3 sugestões de aula
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (sugestoesGeradas) {
+    <section class="section-heading">
+      <div>
+        <h3>🎯 Suas três propostas de aula</h3>
+        <p>Escolha a proposta que melhor atende à sua turma.</p>
+      </div>
+    </section>
+
+    <section class="sugestoes-lista">
+      @for (sugestao of sugestoes; track sugestao.titulo) {
+        <article class="sugestao-card">
+          <div class="sugestao-cabecalho">
+            <span>📘 PROPOSTA DE AULA</span>
+            <h3>{{ sugestao.titulo }}</h3>
+            <p>{{ sugestao.proposta }}</p>
+          </div>
+
+          <div class="sugestao-conteudo">
+            <h4>🎯 Objetivo de aprendizagem</h4>
+            <p>{{ sugestao.objetivo }}</p>
+
+            <h4>🧰 Materiais necessários</h4>
+            <ul>
+              @for (material of sugestao.materiais; track material) {
+                <li>{{ material }}</li>
+              }
+            </ul>
+
+            <h4>🏃 Desenvolvimento da aula</h4>
+            @for (etapa of sugestao.etapas; track etapa.titulo) {
+              <div class="etapa-aula">
+                <strong>{{ etapa.titulo }}</strong>
+                <p>{{ etapa.descricao }}</p>
+              </div>
+            }
+
+            <h4>🤝 Adaptações e inclusão</h4>
+            <p>{{ sugestao.inclusao }}</p>
+
+            <h4>📋 Avaliação</h4>
+            <p>{{ sugestao.avaliacao }}</p>
+
+            <h4>🎬 Vídeo complementar</h4>
+            <p>{{ sugestao.video }}</p>
+          </div>
+        </article>
+      }
+    </section>
+  }
+}
 </div>
